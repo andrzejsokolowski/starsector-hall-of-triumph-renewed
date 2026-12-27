@@ -1,9 +1,12 @@
 package hallrenewed;
 
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.combat.ShipAPI.HullSize;
+import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -14,11 +17,12 @@ import java.util.Map;
 public final class Exhibits {
 
     private static final String KEY = "htr_exhibits";
+    private static final String GIFTS_KEY = "htr_gifts";
 
     private Exhibits() {
     }
 
-    /** The live list: add to it or remove from it to change what is on display. */
+    /** The live list. Change it with add and remove. */
     @SuppressWarnings("unchecked")
     public static List<FleetMemberAPI> all() {
         Map<String, Object> data = Global.getSector().getPersistentData();
@@ -28,6 +32,49 @@ public final class Exhibits {
             data.put(KEY, list);
         }
         return (List<FleetMemberAPI>) list;
+    }
+
+    /** Ship id to the relationship points its donation gave. */
+    @SuppressWarnings("unchecked")
+    private static Map<String, Integer> gifts() {
+        Map<String, Object> data = Global.getSector().getPersistentData();
+        Object map = data.get(GIFTS_KEY);
+        if (!(map instanceof Map)) {
+            map = new HashMap<String, Integer>();
+            data.put(GIFTS_KEY, map);
+        }
+        return (Map<String, Integer>) map;
+    }
+
+    static void add(FleetMemberAPI ship, int gift) {
+        all().add(ship);
+        gifts().put(ship.getId(), gift);
+    }
+
+    /** Returns the relationship points its donation gave. */
+    static int remove(FleetMemberAPI ship) {
+        int gift = giftOf(ship);
+        all().remove(ship);
+        gifts().remove(ship.getId());
+        return gift;
+    }
+
+    static int giftOf(FleetMemberAPI ship) {
+        return gifts().getOrDefault(ship.getId(), 0);
+    }
+
+    /** Relationship points for donating this ship. */
+    public static int gift(FleetMemberAPI ship) {
+        return ship.getHullSpec().getHullSize() == HullSize.CAPITAL_SHIP ? 10 : 5;
+    }
+
+    /** Whether any form of this ship is on display. */
+    public static boolean has(ShipHullSpecAPI hull) {
+        String id = UniqueShips.idOf(hull);
+        for (FleetMemberAPI ship : all()) {
+            if (id != null && id.equals(UniqueShips.idOf(ship.getHullSpec()))) return true;
+        }
+        return false;
     }
 
     public static int count() {

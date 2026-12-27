@@ -10,12 +10,13 @@ database `dab7eb7c-7c9e-4656-b756-badd9abb4ae8`, ticket prefix HTR. Built in ste
 ## Build
 
 `./gradlew jar check` compiles against the game (`gradle.properties` names the game folder).
+`./gradlew releaseZip` makes `HallOfTriumphRenewed.zip` in this folder.
 
 ## Rules
 
 - A remake with its own code, text and art: nothing from the original Hall of Triumph mod is copied in.
 - No list of ships in the building tooltip, only totals (author, 2026-12-27).
-- Class names, the building id `htr_hall_of_triumph` and the save key `htr_exhibits` are in saves: never rename them.
+- Class names, the building id `htr_hall_of_triumph` and the save keys `htr_exhibits`, `htr_gifts` and `htr_isa` are in saves: never rename them.
 
 ## Layout
 
@@ -23,3 +24,7 @@ database `dab7eb7c-7c9e-4656-b756-badd9abb4ae8`, ticket prefix HTR. Built in ste
 - `HallOfTriumph` - the building: credits, story points, AI cores, improvement, tooltip.
 - `Exhibits` - the donated ships, kept in the save, and what each one earns.
 - `HallItemEffect` - lets the Dealmaker Holosuite and Cryoarithmetic Engine go into the Hall.
+- `UniqueShips` - reads the accepted hulls from `data/config/htr_unique_ships.csv`; damaged versions count as the whole ship.
+- `Isa` - the curator, in the comm directory of the colony with the Hall; her relationship with the player.
+- `IsaDialog` - donating and taking back. Called by the rule command `HTR_Isa` from `data/campaign/rules.csv`.
+- `Fittings` - hands a donated ship's weapons, fighters, officer and AI core back to the player.

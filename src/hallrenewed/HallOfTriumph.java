@@ -5,6 +5,7 @@ import com.fs.starfarer.api.campaign.comm.CommMessageAPI.MessageClickAction;
 import com.fs.starfarer.api.campaign.econ.CommoditySpecAPI;
 import com.fs.starfarer.api.campaign.econ.Industry;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
+import com.fs.starfarer.api.campaign.econ.MarketAPI.MarketInteractionMode;
 import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
 import com.fs.starfarer.api.combat.MutableStat;
 import com.fs.starfarer.api.impl.campaign.econ.impl.BaseIndustry;
@@ -118,6 +119,8 @@ public class HallOfTriumph extends BaseIndustry {
     @Override
     public void advance(float amount) {
         super.advance(amount);
+        if (market.isPlayerOwned() && (!isBuilding() || isUpgrading())) Isa.workAt(market);
+        else Isa.leave(market);
         float days = getStoryPointDays();
         if (days <= 0f) return;
         storyProgress += Global.getSector().getClock().convertToDays(amount) / days;
@@ -133,6 +136,12 @@ public class HallOfTriumph extends BaseIndustry {
         message.setIcon(Global.getSector().getPlayerFaction().getCrest());
         message.setSound(BaseIntelPlugin.getSoundStandardUpdate());
         Global.getSector().getCampaignUI().addMessage(message, MessageClickAction.COLONY_INFO, market);
+    }
+
+    @Override
+    public void notifyBeingRemoved(MarketInteractionMode mode, boolean forUpgrade) {
+        super.notifyBeingRemoved(mode, forUpgrade);
+        if (!forUpgrade) Isa.leave(market);
     }
 
     // One Hall for the whole faction.
@@ -175,7 +184,10 @@ public class HallOfTriumph extends BaseIndustry {
         }
         if (!isFunctional()) return;
         tooltip.addPara("Ships on display: %s", pad, h, "" + Exhibits.count());
-        if (Exhibits.count() == 0) return;
+        if (Exhibits.count() == 0) {
+            tooltip.addPara("Talk to Isa in the comm directory to donate a ship.", pad);
+            return;
+        }
         float days = getStoryPointDays();
         if (days <= 0f) {
             tooltip.addPara("Next " + Misc.STORY + " point: %s", pad, Misc.getNegativeHighlightColor(), "stopped by shortages");

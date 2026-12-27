@@ -73,3 +73,23 @@ tasks.register('checkReleaseFiles') {
 }
 
 tasks.named('check') { dependsOn tasks.named('checkNoForbiddenApis'), tasks.named('checkReleaseFiles') }
+
+// Only what the game loads.
+def releaseFiles = copySpec {
+    from(projectDir) {
+        include 'mod_info.json', 'data/**', 'graphics/**', 'jars/HallOfTriumphRenewed.jar'
+    }
+}
+
+tasks.register('stageRelease', Sync) {
+    dependsOn tasks.named('jar')
+    with releaseFiles
+    into layout.projectDirectory.dir('HallOfTriumphRenewed')
+}
+
+tasks.register('releaseZip', Zip) {
+    dependsOn tasks.named('stageRelease'), tasks.named('check')
+    destinationDirectory = layout.projectDirectory
+    archiveFileName = 'HallOfTriumphRenewed.zip'
+    into('HallOfTriumphRenewed') { with releaseFiles }
+}

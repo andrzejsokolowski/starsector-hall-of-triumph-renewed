@@ -1,0 +1,12 @@
+id,trigger,conditions,script,text,options,notes
+# Isa (Isa.java) is in the comm directory of the colony with the Hall. HTR_Isa.java adds her options.
+htr_isa_greeting,PickGreeting,"$htr_isa score:5",FireAll PopulateOptions,"After a short wait, your connection request is accepted.
+
+""Hello, $playerName. Do you have a ship for the Hall?""",,
+htr_isa_options,PopulateOptions,"$isPerson
+$htr_isa",HTR_Isa options,,,
+htr_isa_donate,DialogOptionSelected,$option == htr_donate,HTR_Isa donate,,,
+htr_isa_donateConfirm,DialogOptionSelected,$option == htr_donateConfirm,HTR_Isa donateConfirm,,,
+htr_isa_take,DialogOptionSelected,$option == htr_take,HTR_Isa take,,,
+htr_isa_takeConfirm,DialogOptionSelected,$option == htr_takeConfirm,HTR_Isa takeConfirm,,,
+htr_isa_back,DialogOptionSelected,$option == htr_back,HTR_Isa back,,,
