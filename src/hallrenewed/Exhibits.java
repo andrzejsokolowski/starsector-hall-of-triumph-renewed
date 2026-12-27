@@ -45,13 +45,13 @@ public final class Exhibits {
     public static int credits(FleetMemberAPI ship) {
         switch (ship.getHullSpec().getHullSize()) {
             case CAPITAL_SHIP:
-                return 12000;
-            case CRUISER:
                 return 6000;
-            case DESTROYER:
+            case CRUISER:
                 return 3000;
-            default:
+            case DESTROYER:
                 return 1500;
+            default:
+                return 750;
         }
     }
 }

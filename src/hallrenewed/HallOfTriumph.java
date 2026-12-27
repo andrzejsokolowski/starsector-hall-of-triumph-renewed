@@ -168,7 +168,7 @@ public class HallOfTriumph extends BaseIndustry {
         Color h = Misc.getHighlightColor();
         if (mode != IndustryTooltipMode.NORMAL) {
             tooltip.addPara("Credits a month per ship: frigate %s, destroyer %s, cruiser %s, capital %s.", pad, h,
-                    "1,500", "3,000", "6,000", "12,000");
+                    "750", "1,500", "3,000", "6,000");
             tooltip.addPara("One %s point every %s days, down to %s with more ships.", pad,
                     new Color[]{Misc.getStoryOptionColor(), h, h}, Misc.STORY, "170", "60");
             return;

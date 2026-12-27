@@ -2,7 +2,7 @@
   "id": "hall_of_triumph_renewed",
   "name": "Hall of Triumph - Renewed",
   "author": "Oddisz",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A museum for one-of-a-kind ships, built on your colony.",
   "gameVersion": "0.98.5a-RC10",
   "jars": ["jars/HallOfTriumphRenewed.jar"],
