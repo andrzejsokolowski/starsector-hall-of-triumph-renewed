@@ -1,0 +1,2 @@
+id,name,cost mult,build time,income,upkeep,downgrade,upgrade,tags,data,image,plugin,desc,order,disruptDanger
+htr_hall_of_triumph,Hall of Triumph,35,45,,2,,,structure,,graphics/icons/industry/hall_of_triumph.png,hallrenewed.HallOfTriumph,A museum for one-of-a-kind ships. Visitors pay to see them.,1810,LOW

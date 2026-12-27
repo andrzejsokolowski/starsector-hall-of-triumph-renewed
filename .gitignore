@@ -1,0 +1,16 @@
+# Gradle
+.gradle/
+build/
+
+.claude/
+out/
+bin/
+.idea/
+*.iml
+
+# Rebuilt by every build.
+jars/
+
+# Staging folder and release archive. Root-anchored on purpose.
+/HallOfTriumphRenewed/
+/HallOfTriumphRenewed*.zip
