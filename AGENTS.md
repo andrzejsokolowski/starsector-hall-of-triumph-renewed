@@ -18,6 +18,8 @@ database `dab7eb7c-7c9e-4656-b756-badd9abb4ae8`, ticket prefix HTR. Built in ste
 - No list of ships in the building tooltip, only totals (author, 2026-12-27).
 - Class names, the building id `htr_hall_of_triumph` and the save keys `htr_exhibits`, `htr_gifts` and `htr_isa` are in saves: never rename them.
 
+- At most one 3D model in memory: `ShipModel` owns every buffer and texture and frees them on ship change, on close, and after a second without drawing (author, 2026-12-27). Never load model textures with the game's `loadTexture`: it keeps them.
+
 ## Layout
 
 - `HallModPlugin` - entry point.
@@ -28,3 +30,6 @@ database `dab7eb7c-7c9e-4656-b756-badd9abb4ae8`, ticket prefix HTR. Built in ste
 - `Isa` - the curator, in the comm directory of the colony with the Hall; her relationship with the player.
 - `IsaDialog` - donating and taking back. Called by the rule command `HTR_Isa` from `data/campaign/rules.csv`.
 - `Fittings` - hands a donated ship's weapons, fighters, officer and AI core back to the player.
+- `Museum` - the museum screen: list on the left, the chosen ship on the right. Opened from `IsaDialog` and from `MuseumOption` (the menu of the building).
+- `ShipView` - the 3D view: drag, wheel. `ShipModel` - one model on the graphics card.
+- Models: `data/config/htr_models.csv` (hull id, model name), files in `data/models/`, made with `tools/export_ship.py` (40,000 triangles, 2048 texture).

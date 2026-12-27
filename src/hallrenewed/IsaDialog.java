@@ -20,12 +20,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
-/** Talking to Isa: donating a ship and taking one back. Option ids are the ones in rules.csv. */
+/** Talking to Isa: the museum, donating a ship and taking one back. Option ids are the ones in rules.csv. */
 public final class IsaDialog {
 
     static final int FREE_RELATIONSHIP = 75;
     static final int STORY_POINTS = 2;
 
+    private static final String MUSEUM = "htr_museum";
     private static final String DONATE = "htr_donate";
     private static final String DONATE_CONFIRM = "htr_donateConfirm";
     private static final String TAKE = "htr_take";
@@ -51,6 +52,12 @@ public final class IsaDialog {
             case "options":
                 addOptions();
                 break;
+            case "museum":
+                // Her options again first: picking one clears them, and they must be there when the museum closes.
+                main();
+                Museum museum = new Museum();
+                dialog.showCustomDialog(museum.width(), museum.height(), museum);
+                break;
             case "donate":
                 pick("Donate a ship", "Select", donatable(), this::askDonate);
                 break;
@@ -73,6 +80,7 @@ public final class IsaDialog {
     private void addOptions() {
         // Not ShowPersonVisual: that hides the relationship bar for the player's own people.
         dialog.getVisualPanel().showPersonInfo(Isa.get(), true, true);
+        options.addOption("View the museum", MUSEUM);
         List<FleetMemberAPI> unique = uniqueInFleet();
         if (!unique.isEmpty()) {
             options.addOption("Donate a ship", DONATE);

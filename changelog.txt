@@ -1,3 +1,9 @@
+Version 0.3.0 (2026-12-27)
+- Added the museum. Click the Hall on the colony screen, or talk to Isa, and pick "View the museum".
+- The museum lists the ships on display, or every unique ship the Hall accepts. Ships from mods you do not have are greyed out.
+- Ships on display can be shown in 3D: drag to turn, scroll to zoom. The Numistri from Tahlan Shipworks is the first one with a model; the others show their normal picture.
+- Isa now also accepts Abundant Mercy (Knights Hospitaller) and The Black Lion (Black Lion Ships).
+
 Version 0.2.0 (2026-12-27)
 - First release.
 - Added the Hall of Triumph, a museum for one-of-a-kind ships. Build one on your colony; it earns credits and story points for the ships in it.
