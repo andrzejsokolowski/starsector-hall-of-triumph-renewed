@@ -1,0 +1,6 @@
+Version 0.2.0 (2026-12-27)
+- First release.
+- Added the Hall of Triumph, a museum for one-of-a-kind ships. Build one on your colony; it earns credits and story points for the ships in it.
+- Added Isa, the curator. Talk to her in the comm directory to donate a ship. She accepts 226 unique ships from the base game and other mods, one of each.
+- Weapons, fighters, officers and AI cores of a donated ship come back to you.
+- Take a ship back for free at relationship 75 or more, or for 2 story points.

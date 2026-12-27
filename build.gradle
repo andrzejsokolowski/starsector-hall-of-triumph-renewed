@@ -77,7 +77,7 @@ tasks.named('check') { dependsOn tasks.named('checkNoForbiddenApis'), tasks.name
 // Only what the game loads.
 def releaseFiles = copySpec {
     from(projectDir) {
-        include 'mod_info.json', 'data/**', 'graphics/**', 'jars/HallOfTriumphRenewed.jar'
+        include 'mod_info.json', 'hall_of_triumph_renewed.version', 'data/**', 'graphics/**', 'jars/HallOfTriumphRenewed.jar'
     }
 }
 
