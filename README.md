@@ -30,6 +30,7 @@ A remake of the Hall of Triumph mod with new code, text and art. It is an early 
 ## Sets and hullmods
 
 - Every mod has its own set with all its ships, and so does the base game. A new mod adds a new set.
+- Two recolors, the Onslaught (LP) and the Dominator (LP), can be donated but are in no set.
 - 12 of the sets unlock a hullmod. It needs 10 ships of the set on display, or all of them if the set is smaller.
 - A hullmod stays unlocked when you take a ship back.
 - The Sets tab of the museum shows the ships of each set. `data/config/htr_sets.csv` lists which mod gives which hullmod.

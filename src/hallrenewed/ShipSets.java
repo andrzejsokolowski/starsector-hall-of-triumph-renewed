@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * The sets: one for each mod, with all its accepted ships, and one for the base game. The sets named in
+ * The sets: one for each mod, with all its accepted ships but plain recolors, and one for the base game. The sets named in
  * data/config/htr_sets.csv unlock a hullmod, for good, once enough of their ships are on display.
  */
 final class ShipSets {
@@ -75,7 +75,9 @@ final class ShipSets {
         List<ShipSet> list = new ArrayList<>();
         try {
             Map<String, List<UniqueShips.Entry>> mods = new LinkedHashMap<>();
-            for (UniqueShips.Entry ship : UniqueShips.all()) mods.computeIfAbsent(ship.mod, k -> new ArrayList<>()).add(ship);
+            for (UniqueShips.Entry ship : UniqueShips.all()) {
+                if (ship.inSet) mods.computeIfAbsent(ship.mod, k -> new ArrayList<>()).add(ship);
+            }
             Map<String, HullModSpecAPI> hullmods = new HashMap<>();
             JSONArray rows = Global.getSettings().getMergedSpreadsheetDataForMod("mod", FILE, "hall_of_triumph_renewed");
             for (int i = 0; i < rows.length(); i++) {

@@ -1,3 +1,6 @@
+Version 0.5.1 (2026-12-28)
+- The Onslaught (LP) and the Dominator (LP) are no longer part of the Ship/Weapon Pack set: they are only recolors. Isa still accepts them for the Hall.
+
 Version 0.5.0 (2026-12-28)
 - Replaced the 12 themed sets with one set per mod, holding all its unique ships, and one for the base game. A new mod adds a new set and leaves the others as they are.
 - 12 of the 48 sets unlock a hullmod: base game, Ship/Weapon Pack, Sephira Conclave, Tahlan Shipworks, Crab Shack, Domain Phase Lab, Galactic Constellate, Emergent Threats, ED Shipyards, Mayasuran Navy, Gladiator Society - Renewed and Eternal Iron Shell.

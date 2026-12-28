@@ -20,12 +20,15 @@ public final class UniqueShips {
         final String id, name, mod;
         /** Null when its mod is not installed. */
         final ShipHullSpecAPI hull;
+        /** False for plain recolors: the Hall takes them, but they are in no set. */
+        final boolean inSet;
 
-        private Entry(String id, String name, String mod, ShipHullSpecAPI hull) {
+        private Entry(String id, String name, String mod, ShipHullSpecAPI hull, boolean inSet) {
             this.id = id;
             this.name = name;
             this.mod = mod;
             this.hull = hull;
+            this.inSet = inSet;
         }
     }
 
@@ -52,7 +55,8 @@ public final class UniqueShips {
                 for (String form : row.optString("other forms").split(";")) {
                     if (!form.trim().isEmpty()) found.put(form.trim(), id);
                 }
-                list.add(new Entry(id, row.getString("name").trim(), row.getString("mod").trim(), hulls.get(id)));
+                list.add(new Entry(id, row.getString("name").trim(), row.getString("mod").trim(), hulls.get(id),
+                        !row.optString("no set").trim().equals("yes")));
             }
         } catch (Exception e) {
             throw new RuntimeException("Could not read " + FILE, e);
