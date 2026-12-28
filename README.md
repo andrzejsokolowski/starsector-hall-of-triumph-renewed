@@ -10,6 +10,7 @@ A remake of the Hall of Triumph mod with new code, text and art. It is an early 
 - Credits a month per ship: frigate 750, destroyer 1,500, cruiser 3,000, capital 6,000.
 - One story point every 170 days with one ship, down to every 60 days with more ships.
 - Needs 1 crew, supplies and heavy machinery. An AI core brings that down to 0.
+- It cannot be raided or disrupted.
 - An alpha core, improvements and some colony items make it earn more.
 
 ## The museum
@@ -58,3 +59,7 @@ Put them in `data/models/` and add a row with the hull id and the name to `data/
 ## Other mods
 
 No other mod is needed. With Omega Core Everywhere, the Hall also takes an Omega core.
+
+## License
+
+CC0 1.0 Universal, see `LICENSE`.

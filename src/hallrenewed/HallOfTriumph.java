@@ -144,6 +144,12 @@ public class HallOfTriumph extends BaseIndustry {
         if (!forUpgrade) Isa.leave(market);
     }
 
+    /** Raids, saboteurs and inspections never close the Hall. The spec's "unraidable" tag hides it from raid targets. */
+    @Override
+    public boolean canBeDisrupted() {
+        return false;
+    }
+
     // One Hall for the whole faction.
 
     private boolean builtElsewhere() {

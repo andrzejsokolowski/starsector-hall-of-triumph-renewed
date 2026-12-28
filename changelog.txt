@@ -1,3 +1,7 @@
+Version 0.5.2 (2026-12-28)
+- The Hall can no longer be raided or disrupted.
+- The mod now has a license: CC0.
+
 Version 0.5.1 (2026-12-28)
 - The Onslaught (LP) and the Dominator (LP) are no longer part of the Ship/Weapon Pack set: they are only recolors. Isa still accepts them for the Hall.
 

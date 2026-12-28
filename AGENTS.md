@@ -18,6 +18,8 @@ database `dab7eb7c-7c9e-4656-b756-badd9abb4ae8`, ticket prefix HTR. Built in ste
 - No list of ships in the building tooltip, only totals (author, 2026-12-27).
 - Class names, hullmod ids, the building id `htr_hall_of_triumph` and the save keys `htr_exhibits`, `htr_gifts` and `htr_isa` are in saves: never rename them.
 
+- The Hall can never be disrupted (author, 2026-12-28).
+- License: CC0 (author, 2026-12-28). No Discord posts before 1.0.0, and the author decides when that is.
 - At most one 3D model in memory: `ShipModel` owns every buffer and texture and frees them on ship change, on close, and after a second without drawing (author, 2026-12-27). Never load model textures with the game's `loadTexture`: it keeps them.
 
 ## Layout
