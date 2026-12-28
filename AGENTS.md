@@ -16,7 +16,7 @@ database `dab7eb7c-7c9e-4656-b756-badd9abb4ae8`, ticket prefix HTR. Built in ste
 
 - A remake with its own code, text and art: nothing from the original Hall of Triumph mod is copied in.
 - No list of ships in the building tooltip, only totals (author, 2026-12-27).
-- Class names, the building id `htr_hall_of_triumph` and the save keys `htr_exhibits`, `htr_gifts` and `htr_isa` are in saves: never rename them.
+- Class names, hullmod ids, the building id `htr_hall_of_triumph` and the save keys `htr_exhibits`, `htr_gifts` and `htr_isa` are in saves: never rename them.
 
 - At most one 3D model in memory: `ShipModel` owns every buffer and texture and frees them on ship change, on close, and after a second without drawing (author, 2026-12-27). Never load model textures with the game's `loadTexture`: it keeps them.
 
@@ -29,6 +29,9 @@ database `dab7eb7c-7c9e-4656-b756-badd9abb4ae8`, ticket prefix HTR. Built in ste
 - `UniqueShips` - reads the accepted hulls from `data/config/htr_unique_ships.csv`; damaged versions count as the whole ship.
 - `Isa` - the curator, in the comm directory of the colony with the Hall; her relationship with the player.
 - `IsaDialog` - donating and taking back. Called by the rule command `HTR_Isa` from `data/campaign/rules.csv`.
+- `ShipSets` - the sets of ships from `data/config/htr_sets.csv`; a finished set unlocks its hullmod. Sets, never one hullmod per ship (author, 2026-12-28).
+- `SetPage` - the right side of the museum's Sets tab.
+- `hullmods/` - the 12 hullmods of `data/hullmods/hull_mods.csv`. No drawbacks: ordnance points are the only price. `HallHullMod` is the base, `Hits` remembers hull damage and kills. Icons: `tools/hullmod_icons.py`.
 - `Fittings` - hands a donated ship's weapons, fighters, officer and AI core back to the player.
 - `Museum` - the museum screen: list on the left, the chosen ship on the right. Opened from `IsaDialog` and from `MuseumOption` (the menu of the building).
 - `ShipView` - the 3D view: drag, wheel. `ShipModel` - one model on the graphics card.

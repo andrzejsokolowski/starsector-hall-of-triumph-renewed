@@ -2,8 +2,7 @@
 
 A museum for one-of-a-kind ships, built on your colony. For Starsector 0.98.5a.
 
-A remake of the Hall of Triumph mod with new code, text and art. It is an early version, built step by step:
-hull mods unlocked by your ships are still to come.
+A remake of the Hall of Triumph mod with new code, text and art. It is an early version, built step by step.
 
 ## The Hall
 
@@ -27,6 +26,28 @@ hull mods unlocked by your ships are still to come.
 - You keep the ship's weapons, fighters, officer and AI core.
 - Each ship improves your relationship with Isa by 5, a capital by 10.
 - Take a ship back for free at relationship 75 or more, or for 2 story points. The relationship drops by what the ship gave.
+
+## Sets and hullmods
+
+- Ships belong to 12 sets. Donate every ship of a set to unlock its hullmod.
+- Ships from mods you do not have are not needed.
+- A hullmod stays unlocked when you take a ship back.
+- The Sets tab of the museum shows the ships of each set. They are listed in `data/config/htr_sets.csv`.
+
+| Set | Hullmod | Effect |
+| --- | --- | --- |
+| Onslaughts | Bare Steel | Armor takes less damage while the shield is down. |
+| Secret Projects | Loose Motes | Releases motes that hunt missiles and fighters. |
+| Gods of War | Storm Shield | Shield hits send lightning at the closest enemy. |
+| Devils | Fallen Star | Leaves a mine behind when the ship comes out of phase. |
+| Patchwork | Stitched Hull | Each D-mod adds flux dissipation and armor. |
+| Armed Freighters | Deep Magazines | Empty missile weapons refill to half, once. |
+| Great Houses | Quick Pulse | Time runs faster for the ship at high flux. |
+| Fourteenth Battlegroup | Payback | More damage to the last ship that hurt your hull. |
+| Void Cores | Quiet Void | Time in phase does not use up peak performance time. |
+| Concord | Duet | Faster and more flux dissipation near another ship with Duet. |
+| Bounty Hunters | Bounty Hunter | More damage to ships with an officer. |
+| Arena Champions | Crowd Favorite | More damage for each ship it destroys. |
 
 ## Adding a 3D model
 

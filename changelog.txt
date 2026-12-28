@@ -1,3 +1,10 @@
+Version 0.4.0 (2026-12-28)
+- Added 12 sets of unique ships. Donate every ship of a set to unlock its hullmod. Ships from mods you do not have are not needed.
+- Added 12 hullmods: Bare Steel, Loose Motes, Storm Shield, Fallen Star, Stitched Hull, Deep Magazines, Quick Pulse, Payback, Quiet Void, Duet, Bounty Hunter and Crowd Favorite.
+- An unlocked hullmod stays unlocked when you take a ship back.
+- The museum has a Sets tab with each set, its hullmod and its missing ships. Click a ship to open its page.
+- Isa tells you which set a ship belongs to when you offer it.
+
 Version 0.3.0 (2026-12-27)
 - Added the museum. Click the Hall on the colony screen, or talk to Isa, and pick "View the museum".
 - The museum lists the ships on display, or every unique ship the Hall accepts. Ships from mods you do not have are greyed out.

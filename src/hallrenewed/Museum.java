@@ -35,9 +35,9 @@ import java.util.Map;
  */
 final class Museum extends BaseCustomDialogDelegate {
 
-    private static final float GAP = 10f, HEAD_H = 20f, TAB_H = 26f, LIST_W = 340f, ROW_H = 40f, ICON = 32f;
+    private static final float GAP = 10f, HEAD_H = 20f, TAB_H = 26f, LIST_W = 400f, ROW_H = 40f, ICON = 32f;
     private static final float SCROLLBAR = 20f, CARD_H = 190f, FACTS_W = 290f;
-    private static final String TAB_SHOWN = "tab_shown", TAB_ALL = "tab_all";
+    private static final String TAB_SHOWN = "tab_shown", TAB_ALL = "tab_all", TAB_SETS = "tab_sets";
 
     private final float width = Math.min(1500f, Global.getSettings().getScreenWidth() - 120f);
     private final float height = Math.min(900f, Global.getSettings().getScreenHeight() - 140f);
@@ -50,16 +50,19 @@ final class Museum extends BaseCustomDialogDelegate {
     private final Panel plugin = new Panel();
 
     private CustomPanelAPI root, list, detail;
-    private ButtonAPI tabShown, tabAll;
-    private boolean all, closed;
+    private ButtonAPI tabShown, tabAll, tabSets;
+    private String tab;
+    private boolean closed;
     private UniqueShips.Entry selected;
+    private ShipSets.ShipSet selectedSet;
+    private int chosen = -1;
     private ShipView view;
     private Object pressed;
     private boolean modelFailed;
 
     Museum() {
         for (FleetMemberAPI ship : Exhibits.all()) shown.put(UniqueShips.idOf(ship.getHullSpec()), ship);
-        all = shown.isEmpty();
+        tab = shown.isEmpty() ? TAB_ALL : TAB_SHOWN;
     }
 
     float width() {
@@ -74,11 +77,15 @@ final class Museum extends BaseCustomDialogDelegate {
     public void createCustomDialog(CustomPanelAPI panel, CustomDialogCallback callback) {
         root = panel;
         TooltipMakerAPI tabs = panel.createUIElement(LIST_W, TAB_H, false);
-        float w = (LIST_W - GAP) / 2f;
+        float w = (LIST_W - GAP * 2f) / 3f;
         tabShown = tabs.addButton("On display (" + shown.size() + ")", TAB_SHOWN, base, dark, Alignment.MID, CutStyle.TL_BR, w, TAB_H, 0f);
         tabShown.getPosition().inTL(0f, 0f);
         tabAll = tabs.addButton("All ships (" + UniqueShips.all().size() + ")", TAB_ALL, base, dark, Alignment.MID, CutStyle.TL_BR, w, TAB_H, 0f);
         tabAll.getPosition().inTL(w + GAP, 0f);
+        int done = 0;
+        for (ShipSets.ShipSet set : ShipSets.all()) if (set.unlocked()) done++;
+        tabSets = tabs.addButton("Sets (" + done + "/" + ShipSets.all().size() + ")", TAB_SETS, base, dark, Alignment.MID, CutStyle.TL_BR, w, TAB_H, 0f);
+        tabSets.getPosition().inTL((w + GAP) * 2f, 0f);
         panel.addUIElement(tabs).inTL(0f, 0f);
         buildList();
     }
@@ -124,8 +131,16 @@ final class Museum extends BaseCustomDialogDelegate {
         if (list != null) root.removeComponent(list);
         rows.clear();
         rowShips.clear();
-        tabShown.setEnabled(all);
-        tabAll.setEnabled(!all);
+        chosen = -1;
+        tabShown.setEnabled(!TAB_SHOWN.equals(tab));
+        tabAll.setEnabled(!TAB_ALL.equals(tab));
+        tabSets.setEnabled(!TAB_SETS.equals(tab));
+        if (TAB_SETS.equals(tab)) buildSets();
+        else buildShips();
+    }
+
+    private void buildShips() {
+        boolean all = TAB_ALL.equals(tab);
 
         // By mod: installed ones first, in the file's order.
         Map<String, List<UniqueShips.Entry>> groups = new LinkedHashMap<>();
@@ -143,12 +158,16 @@ final class Museum extends BaseCustomDialogDelegate {
         if (groups.isEmpty()) t.addPara("The Hall is empty. Talk to Isa to donate a ship.", Misc.getGrayColor(), 10f);
         t.addSpacer(0f);
         boolean first = true;
+        float selectedY = 0f;
         for (Map.Entry<String, List<UniqueShips.Entry>> group : groups.entrySet()) {
             // The game adds 10 to a heading's width, and 5 to one that follows something moved by hand.
             t.addSectionHeading(group.getKey(), base, dark, Alignment.MID, first ? w - 10f : w - 5f, first ? 0f : 10f);
             t.addSpacer(4f);
             first = false;
-            for (UniqueShips.Entry ship : group.getValue()) addRow(t, ship, w);
+            for (UniqueShips.Entry ship : group.getValue()) {
+                if (ship == selected) selectedY = t.getHeightSoFar();
+                addRow(t, ship, w);
+            }
         }
         list.addUIElement(t).inTL(0f, 0f);
         root.addComponent(list).inTL(0f, TAB_H + GAP);
@@ -156,50 +175,97 @@ final class Museum extends BaseCustomDialogDelegate {
         UniqueShips.Entry next = rowShips.contains(selected) ? selected : null;
         if (next == null) for (UniqueShips.Entry ship : rowShips) if (next == null && ship.hull != null) next = ship;
         select(next);
+        // Down to the chosen ship, for a jump from the page of a set.
+        if (selectedY > viewH - ROW_H) t.getExternalScroller().setYOffset(Math.min(selectedY - viewH / 2f, t.getHeightSoFar() - viewH));
+    }
+
+    private void buildSets() {
+        float viewH = height - TAB_H - GAP;
+        float w = LIST_W - SCROLLBAR;
+        list = root.createCustomPanel(LIST_W, viewH, plugin.child());
+        TooltipMakerAPI t = list.createUIElement(LIST_W, viewH, true);
+        t.addSpacer(0f);
+        for (ShipSets.ShipSet set : ShipSets.all()) {
+            boolean unlocked = set.unlocked();
+            String second = unlocked ? "Unlocked" : set.size() == 0 ? "Not installed" : set.shown(shown.keySet()) + " of " + set.size() + (set.size() == 1 ? " ship" : " ships");
+            addRow(t, set.name, second, unlocked, set.hullmod.getSpriteName(), w);
+        }
+        list.addUIElement(t).inTL(0f, 0f);
+        root.addComponent(list).inTL(0f, TAB_H + GAP);
+        select(selectedSet == null ? ShipSets.all().get(0) : selectedSet);
     }
 
     private void addRow(TooltipMakerAPI t, UniqueShips.Entry ship, float w) {
         boolean here = shown.containsKey(ship.id);
+        ButtonAPI row = addRow(t, ship.name, state(ship, here), here, ship.hull == null ? null : ship.hull.getSpriteName(), w);
+        if (ship.hull == null) missingTooltip(t, row, ship);
+        rowShips.add(ship);
+    }
+
+    private ButtonAPI addRow(TooltipMakerAPI t, String first, String second, boolean bright, String picture, float w) {
         Color gray = Misc.getGrayColor();
         float y = t.getHeightSoFar();
         Color lit = new Color(base.getRed(), base.getGreen(), base.getBlue(), 70);
         ButtonAPI row = t.addAreaCheckbox("", rows.size(), dark, new Color(0, 0, 0, 0), lit, w, ROW_H, 0f);
         row.getPosition().inTL(0f, y);
-        if (ship.hull == null) {
-            row.setEnabled(false);
-            row.setShowTooltipWhileInactive(true);
-            t.addTooltipTo(new BaseTooltipCreator() {
-                @Override
-                public float getTooltipWidth(Object param) {
-                    return 300f;
-                }
-
-                @Override
-                public void createTooltip(TooltipMakerAPI tooltip, boolean expanded, Object param) {
-                    tooltip.addPara(missing(ship), 0f);
-                }
-            }, row, TooltipLocation.RIGHT);
-        } else {
-            SpriteAPI sprite = Global.getSettings().getSprite(ship.hull.getSpriteName());
+        if (picture != null) {
+            SpriteAPI sprite = Global.getSettings().getSprite(picture);
             float scale = ICON / Math.max(sprite.getWidth(), sprite.getHeight());
             float iw = sprite.getWidth() * scale, ih = sprite.getHeight() * scale;
-            t.addImage(ship.hull.getSpriteName(), iw, ih, 0f);
+            t.addImage(picture, iw, ih, 0f);
             t.getPrev().getPosition().inTL(6f + (ICON - iw) / 2f, y + (ROW_H - ih) / 2f);
         }
         float x = ICON + 14f;
-        LabelAPI name = t.addPara(ship.name, here ? base : gray, 0f);
+        LabelAPI name = t.addPara(first, bright ? base : gray, 0f);
         name.getPosition().inTL(x, y + 3f);
-        String second = ship.hull == null ? "Not installed" : here ? "On display" : "Not in the Hall";
-        LabelAPI state = t.addPara(second, here ? Misc.getHighlightColor() : gray, 0f);
+        LabelAPI state = t.addPara(second, bright ? Misc.getHighlightColor() : gray, 0f);
         state.getPosition().inTL(x, y + ROW_H / 2f + 1f);
         t.addSpacer(0f).getPosition().inTL(0f, y + ROW_H + 2f);
         t.setHeightSoFar(y + ROW_H + 2f);
         rows.add(row);
-        rowShips.add(ship);
+        return row;
     }
 
-    private static String missing(UniqueShips.Entry ship) {
-        return "You don't have " + ship.mod + " installed";
+    static String state(UniqueShips.Entry ship, boolean here) {
+        return ship.hull == null ? "Not installed" : here ? "On display" : "Not in the Hall";
+    }
+
+    /** Greys the button of a ship whose mod is missing out and says which mod it needs. */
+    static void missingTooltip(TooltipMakerAPI t, ButtonAPI button, UniqueShips.Entry ship) {
+        button.setEnabled(false);
+        button.setShowTooltipWhileInactive(true);
+        t.addTooltipTo(new BaseTooltipCreator() {
+            @Override
+            public float getTooltipWidth(Object param) {
+                return 300f;
+            }
+
+            @Override
+            public void createTooltip(TooltipMakerAPI tooltip, boolean expanded, Object param) {
+                tooltip.addPara("You don't have " + ship.mod + " installed", 0f);
+            }
+        }, button, TooltipLocation.RIGHT);
+    }
+
+    /** Marks the row and empties the right side. */
+    private void choose(int row) {
+        chosen = row;
+        for (int i = 0; i < rows.size(); i++) rows.get(i).setChecked(i == row);
+        // The old ship goes before the new one loads: never two in memory.
+        stopView();
+        if (detail != null) root.removeComponent(detail);
+        detail = null;
+    }
+
+    // The chosen set.
+
+    private void select(ShipSets.ShipSet set) {
+        selectedSet = set;
+        choose(ShipSets.all().indexOf(set));
+        float w = width - LIST_W - GAP;
+        detail = root.createCustomPanel(w, height, plugin.child());
+        SetPage.fill(detail, plugin.child(), set, shown.keySet(), w, height);
+        root.addComponent(detail).inTL(LIST_W + GAP, 0f);
     }
 
     // The chosen ship.
@@ -207,11 +273,7 @@ final class Museum extends BaseCustomDialogDelegate {
     private void select(UniqueShips.Entry ship) {
         if (ship != selected) modelFailed = false;
         selected = ship;
-        for (int i = 0; i < rows.size(); i++) rows.get(i).setChecked(rowShips.get(i) == ship);
-        // The old ship goes before the new one loads: never two in memory.
-        stopView();
-        if (detail != null) root.removeComponent(detail);
-        detail = null;
+        choose(rowShips.indexOf(ship));
         if (ship == null) return;
 
         float w = width - LIST_W - GAP;
@@ -263,6 +325,8 @@ final class Museum extends BaseCustomDialogDelegate {
         facts.addPara("Size: %s", 4f, h, Misc.getHullSizeStr(ship.hull.getHullSize()));
         facts.addPara("Design type: %s", 4f, h, ship.hull.getManufacturer());
         facts.addPara("From: %s", 4f, h, ship.mod);
+        ShipSets.ShipSet set = ShipSets.of(ship.id);
+        if (set != null) facts.addPara("Set: %s", 4f, h, set.name);
         if (model) facts.addPara("Drag to turn it, scroll to zoom.", Misc.getGrayColor(), 14f);
         float top = height - CARD_H;
         detail.addUIElement(facts).inTL(0f, top);
@@ -278,18 +342,24 @@ final class Museum extends BaseCustomDialogDelegate {
         if (Boolean.TRUE.equals(button)) {
             modelFailed = true;
             select(selected);
-        } else if (TAB_SHOWN.equals(button) || TAB_ALL.equals(button)) {
-            all = TAB_ALL.equals(button);
+        } else if (button instanceof String) {
+            tab = (String) button;
+            buildList();
+        } else if (button instanceof UniqueShips.Entry) {
+            // A ship's card on the page of a set.
+            tab = TAB_ALL;
+            selected = (UniqueShips.Entry) button;
             buildList();
         } else if (button instanceof Integer) {
-            select(rowShips.get((Integer) button));
+            if (TAB_SETS.equals(tab)) select(ShipSets.all().get((Integer) button));
+            else select(rowShips.get((Integer) button));
         }
     }
 
     /** Clicks wait for the next step, so a list is never rebuilt while it handles its own click. */
     private final class Panel extends BaseCustomUIPanelPlugin {
 
-        CustomUIPanelPlugin child() {
+        BaseCustomUIPanelPlugin child() {
             return new BaseCustomUIPanelPlugin() {
                 @Override
                 public void buttonPressed(Object button) {
@@ -316,9 +386,8 @@ final class Museum extends BaseCustomDialogDelegate {
             if (root == null) return;
             PositionAPI whole = root.getPosition();
             fill(whole.getX() - 9f, whole.getY() - 9f, whole.getWidth() + 18f, whole.getHeight() + 18f, Color.BLACK, 0.8f * alpha);
-            int index = rowShips.indexOf(selected);
-            if (list == null || index < 0) return;
-            PositionAPI view = list.getPosition(), row = rows.get(index).getPosition();
+            if (list == null || chosen < 0) return;
+            PositionAPI view = list.getPosition(), row = rows.get(chosen).getPosition();
             float bottom = Math.max(row.getY(), view.getY());
             float top = Math.min(row.getY() + row.getHeight(), view.getY() + view.getHeight());
             if (top > bottom) fill(row.getX(), bottom, row.getWidth(), top - bottom, dark, 0.9f * alpha);
@@ -326,7 +395,7 @@ final class Museum extends BaseCustomDialogDelegate {
     }
 
     /** The thin border of the picture. Ships that are not in the Hall are dimmed. */
-    private final class Frame extends BaseCustomUIPanelPlugin {
+    static final class Frame extends BaseCustomUIPanelPlugin {
         private final boolean dim;
         private PositionAPI position;
 
@@ -344,6 +413,7 @@ final class Museum extends BaseCustomDialogDelegate {
             if (position == null) return;
             float x = position.getX(), y = position.getY(), w = position.getWidth(), h = position.getHeight();
             if (dim) fill(x, y, w, h, Color.BLACK, 0.65f * alpha);
+            Color dark = Misc.getDarkPlayerColor();
             fill(x, y, w, 1f, dark, alpha);
             fill(x, y + h - 1f, w, 1f, dark, alpha);
             fill(x, y, 1f, h, dark, alpha);

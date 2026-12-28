@@ -173,6 +173,10 @@ public final class IsaDialog {
         text.addPara("Donate the " + name(ship) + "?");
         text.addPara("Relationship with Isa: %s", Misc.getHighlightColor(), "+" + Math.min(Exhibits.gift(ship), 100 - Isa.relationship()));
         text.addPara("Credits a month: %s", Misc.getHighlightColor(), "+" + Misc.getWithDGS(Exhibits.credits(ship)));
+        ShipSets.ShipSet set = ShipSets.of(UniqueShips.idOf(ship.getHullSpec()));
+        if (set != null) {
+            text.addPara("Set: %s", Misc.getHighlightColor(), set.name + ", " + set.shown(ShipSets.onDisplay()) + " of " + set.size() + " on display");
+        }
         text.addPara("You keep its weapons, fighters and officer.");
         options.addOption("Donate it", DONATE_CONFIRM);
     }
@@ -186,6 +190,11 @@ public final class IsaDialog {
             if (kept != null) text.addPara("Its " + kept + " are in your cargo.");
             if (captain != null) text.addPara(captain);
             Exhibits.add(ship, Isa.changeRelationship(Exhibits.gift(ship), text));
+            for (ShipSets.ShipSet set : ShipSets.unlock()) {
+                text.addPara("Set complete: %s", Misc.getHighlightColor(), set.name);
+                text.addPara("New hullmod: %s", Misc.getHighlightColor(), set.hullmod.getDisplayName());
+                Global.getSoundPlayer().playUISound("ui_acquired_hullmod", 1f, 1f);
+            }
             refreshHall();
         }
         main();

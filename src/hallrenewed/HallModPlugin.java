@@ -15,5 +15,10 @@ public class HallModPlugin extends BaseModPlugin {
     public void onGameLoad(boolean newGame) {
         HallItemEffect.install();
         Global.getSector().getListenerManager().addListener(new MuseumOption(), true);
+        // For ships donated before the sets existed, or before a set lost a mod.
+        for (ShipSets.ShipSet set : ShipSets.unlock()) {
+            Global.getSector().getCampaignUI().addMessage("Hall of Triumph set complete: " + set.name + ". New hullmod: "
+                    + set.hullmod.getDisplayName());
+        }
     }
 }
