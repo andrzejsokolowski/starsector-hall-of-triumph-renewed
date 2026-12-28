@@ -1,5 +1,5 @@
 set id,name,hullmod,ships
-onslaughts,Onslaughts,htr_bare_steel,onslaught_mk1;bbslaught_onslaught;swp_boss_onslaught_luddic_path;tbj_mk1_overslaught
+onslaughts,Onslaughts,htr_bare_steel,onslaught_mk1;bbslaught_onslaught;tbj_mk1_overslaught
 secret_projects,Secret Projects,htr_loose_motes,ziggurat;DSE_nixie;DSE_nuckelavee_main;dpl_dirge
 gods_of_war,Gods of War,htr_storm_shield,swp_boss_onslaught;swp_boss_paragon;swp_boss_conquest;swp_boss_cerberus
 devils,Devils,htr_fallen_star,swp_boss_doom;swp_boss_afflictor;bbplus_nosferatu;sephira_oni_demon

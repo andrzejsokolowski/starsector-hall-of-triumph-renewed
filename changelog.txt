@@ -1,3 +1,6 @@
+Version 0.4.1 (2026-12-28)
+- Removed the Onslaught (LP) from the Onslaughts set: it is only a recolor. Isa still accepts it for the Hall.
+
 Version 0.4.0 (2026-12-28)
 - Added 12 sets of unique ships. Donate every ship of a set to unlock its hullmod. Ships from mods you do not have are not needed.
 - Added 12 hullmods: Bare Steel, Loose Motes, Storm Shield, Fallen Star, Stitched Hull, Deep Magazines, Quick Pulse, Payback, Quiet Void, Duet, Bounty Hunter and Crowd Favorite.
