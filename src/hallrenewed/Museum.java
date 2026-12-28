@@ -82,9 +82,7 @@ final class Museum extends BaseCustomDialogDelegate {
         tabShown.getPosition().inTL(0f, 0f);
         tabAll = tabs.addButton("All ships (" + UniqueShips.all().size() + ")", TAB_ALL, base, dark, Alignment.MID, CutStyle.TL_BR, w, TAB_H, 0f);
         tabAll.getPosition().inTL(w + GAP, 0f);
-        int done = 0;
-        for (ShipSets.ShipSet set : ShipSets.all()) if (set.unlocked()) done++;
-        tabSets = tabs.addButton("Sets (" + done + "/" + ShipSets.all().size() + ")", TAB_SETS, base, dark, Alignment.MID, CutStyle.TL_BR, w, TAB_H, 0f);
+        tabSets = tabs.addButton("Sets (" + ShipSets.all().size() + ")", TAB_SETS, base, dark, Alignment.MID, CutStyle.TL_BR, w, TAB_H, 0f);
         tabSets.getPosition().inTL((w + GAP) * 2f, 0f);
         panel.addUIElement(tabs).inTL(0f, 0f);
         buildList();
@@ -187,12 +185,21 @@ final class Museum extends BaseCustomDialogDelegate {
         t.addSpacer(0f);
         for (ShipSets.ShipSet set : ShipSets.all()) {
             boolean unlocked = set.unlocked();
-            String second = unlocked ? "Unlocked" : set.size() == 0 ? "Not installed" : set.shown(shown.keySet()) + " of " + set.size() + (set.size() == 1 ? " ship" : " ships");
-            addRow(t, set.name, second, unlocked, set.hullmod.getSpriteName(), w);
+            int here = set.shown(shown.keySet());
+            String count = here + " of " + set.size() + (set.size() == 1 ? " ship" : " ships");
+            String second = set.size() == 0 ? "Not installed" : unlocked ? count + ", hullmod unlocked" : count;
+            addRow(t, set.name, second, unlocked || here > 0, picture(set), w);
         }
         list.addUIElement(t).inTL(0f, 0f);
         root.addComponent(list).inTL(0f, TAB_H + GAP);
         select(selectedSet == null ? ShipSets.all().get(0) : selectedSet);
+    }
+
+    /** The hullmod's icon, or a ship of a set without one. */
+    private static String picture(ShipSets.ShipSet set) {
+        if (set.hullmod != null) return set.hullmod.getSpriteName();
+        for (UniqueShips.Entry ship : set.ships) if (ship.hull != null) return ship.hull.getSpriteName();
+        return null;
     }
 
     private void addRow(TooltipMakerAPI t, UniqueShips.Entry ship, float w) {
@@ -325,8 +332,6 @@ final class Museum extends BaseCustomDialogDelegate {
         facts.addPara("Size: %s", 4f, h, Misc.getHullSizeStr(ship.hull.getHullSize()));
         facts.addPara("Design type: %s", 4f, h, ship.hull.getManufacturer());
         facts.addPara("From: %s", 4f, h, ship.mod);
-        ShipSets.ShipSet set = ShipSets.of(ship.id);
-        if (set != null) facts.addPara("Set: %s", 4f, h, set.name);
         if (model) facts.addPara("Drag to turn it, scroll to zoom.", Misc.getGrayColor(), 14f);
         float top = height - CARD_H;
         detail.addUIElement(facts).inTL(0f, top);

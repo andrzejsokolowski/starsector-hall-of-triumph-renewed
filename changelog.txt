@@ -1,3 +1,10 @@
+Version 0.5.0 (2026-12-28)
+- Replaced the 12 themed sets with one set per mod, holding all its unique ships, and one for the base game. A new mod adds a new set and leaves the others as they are.
+- 12 of the 48 sets unlock a hullmod: base game, Ship/Weapon Pack, Sephira Conclave, Tahlan Shipworks, Crab Shack, Domain Phase Lab, Galactic Constellate, Emergent Threats, ED Shipyards, Mayasuran Navy, Gladiator Society - Renewed and Eternal Iron Shell.
+- A hullmod needs 10 ships of its set on display, or all of them if the set is smaller.
+- The Sets tab shows the ships of a set in rows that scroll.
+- Isa tells you which hullmod a ship counts for and how many ships it needs.
+
 Version 0.4.1 (2026-12-28)
 - Removed the Onslaught (LP) from the Onslaughts set: it is only a recolor. Isa still accepts it for the Hall.
 

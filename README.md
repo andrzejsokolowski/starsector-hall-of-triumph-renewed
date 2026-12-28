@@ -29,25 +29,25 @@ A remake of the Hall of Triumph mod with new code, text and art. It is an early 
 
 ## Sets and hullmods
 
-- Ships belong to 12 sets. Donate every ship of a set to unlock its hullmod.
-- Ships from mods you do not have are not needed.
+- Every mod has its own set with all its ships, and so does the base game. A new mod adds a new set.
+- 12 of the sets unlock a hullmod. It needs 10 ships of the set on display, or all of them if the set is smaller.
 - A hullmod stays unlocked when you take a ship back.
-- The Sets tab of the museum shows the ships of each set. They are listed in `data/config/htr_sets.csv`.
+- The Sets tab of the museum shows the ships of each set. `data/config/htr_sets.csv` lists which mod gives which hullmod.
 
 | Set | Hullmod | Effect |
 | --- | --- | --- |
-| Onslaughts | Bare Steel | Armor takes less damage while the shield is down. |
-| Secret Projects | Loose Motes | Releases motes that hunt missiles and fighters. |
-| Gods of War | Storm Shield | Shield hits send lightning at the closest enemy. |
-| Devils | Fallen Star | Leaves a mine behind when the ship comes out of phase. |
-| Patchwork | Stitched Hull | Each D-mod adds flux dissipation and armor. |
-| Armed Freighters | Deep Magazines | Empty missile weapons refill to half, once. |
-| Great Houses | Quick Pulse | Time runs faster for the ship at high flux. |
-| Fourteenth Battlegroup | Payback | More damage to the last ship that hurt your hull. |
-| Void Cores | Quiet Void | Time in phase does not use up peak performance time. |
-| Concord | Duet | Faster and more flux dissipation near another ship with Duet. |
-| Bounty Hunters | Bounty Hunter | More damage to ships with an officer. |
-| Arena Champions | Crowd Favorite | More damage for each ship it destroys. |
+| Base game | Loose Motes | Releases motes that hunt missiles and fighters. |
+| Ship/Weapon Pack | Storm Shield | Shield hits send lightning at the closest enemy. |
+| Sephira Conclave | Fallen Star | Leaves a mine behind when the ship comes out of phase. |
+| Tahlan Shipworks | Quick Pulse | Time runs faster for the ship at high flux. |
+| Crab Shack | Stitched Hull | Each D-mod adds flux dissipation and armor. |
+| Domain Phase Lab | Quiet Void | Time in phase does not use up peak performance time. |
+| Galactic Constellate | Duet | Faster and more flux dissipation near another ship with Duet. |
+| Emergent Threats | Bare Steel | Armor takes less damage while the shield is down. |
+| ED Shipyards | Deep Magazines | Empty missile weapons refill to half, once. |
+| Mayasuran Navy | Bounty Hunter | More damage to ships with an officer. |
+| Gladiator Society - Renewed | Crowd Favorite | More damage for each ship it destroys. |
+| Eternal Iron Shell | Payback | More damage to the last ship that hurt your hull. |
 
 ## Adding a 3D model
 

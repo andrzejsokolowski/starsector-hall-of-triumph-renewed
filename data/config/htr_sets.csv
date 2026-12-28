@@ -1,13 +1,13 @@
-set id,name,hullmod,ships
-onslaughts,Onslaughts,htr_bare_steel,onslaught_mk1;bbslaught_onslaught;tbj_mk1_overslaught
-secret_projects,Secret Projects,htr_loose_motes,ziggurat;DSE_nixie;DSE_nuckelavee_main;dpl_dirge
-gods_of_war,Gods of War,htr_storm_shield,swp_boss_onslaught;swp_boss_paragon;swp_boss_conquest;swp_boss_cerberus
-devils,Devils,htr_fallen_star,swp_boss_doom;swp_boss_afflictor;bbplus_nosferatu;sephira_oni_demon
-patchwork,Patchwork,htr_stitched_hull,swp_boss_frankenstein;edshipyard_doppelglock;cs_houndslaught;vice_praxis
-armed_freighters,Armed Freighters,htr_deep_magazines,swp_boss_atlas;swp_boss_tarsus;swp_boss_phaeton;swp_boss_mule
-great_houses,Great Houses,htr_quick_pulse,tahlan_Ristreza_g;tahlan_Izanami;tahlan_Metafalica;tahlan_Castigator_NC
-fourteenth_battlegroup,Fourteenth Battlegroup,htr_payback,eis_acheron;eis_retaliator;yunru_onslaught_victoria;heg_retaliation
-void_cores,Void Cores,htr_quiet_void,nskr_harbinger_boss;nskr_afflictor_boss;nskr_reverie_boss
-concord,Concord,htr_duet,sotf_vow;sotf_pledge;sotf_covenant
-bounty_hunters,Bounty Hunters,htr_bounty_hunter,sotf_tempest_feros;MSS_Champion_HVB;MSS_Mokarran_HVB;MSS_Scaramouche_HVB;yunru_venture_afa
-arena_champions,Arena Champions,htr_crowd_favorite,gsr_samurai;gsr_night_fury;gsr_cosmic_paragon
+mod,hullmod
+Base game,htr_loose_motes
+Ship/Weapon Pack,htr_storm_shield
+Sephira Conclave,htr_fallen_star
+Tahlan Shipworks,htr_quick_pulse
+Crab Shack,htr_stitched_hull
+Domain Phase Lab,htr_quiet_void
+Galactic Constellate,htr_duet
+Emergent Threats,htr_bare_steel
+ED Shipyards,htr_deep_magazines
+Mayasuran Navy,htr_bounty_hunter
+Gladiator Society - Renewed,htr_crowd_favorite
+Eternal Iron Shell,htr_payback
